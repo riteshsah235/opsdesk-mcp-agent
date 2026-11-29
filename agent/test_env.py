@@ -10,7 +10,8 @@ SENT_GROQ, SENT_PK = "sentinel-groq-not-a-key", "sentinel-user:sentinel-token"
 
 def env_names(pid):
     try:
-        raw = open("/proc/%s/environ" % pid, "rb").read().split(b"\0")
+        with open("/proc/%s/environ" % pid, "rb") as f:
+            raw = f.read().split(b"\0")
     except OSError:
         return None
     return {e.split(b"=", 1)[0].decode() for e in raw if b"=" in e}
@@ -20,7 +21,8 @@ def contained_procs():
     found = []
     for pid in filter(str.isdigit, os.listdir("/proc")):
         try:
-            cmd = open("/proc/%s/cmdline" % pid, "rb").read().decode(errors="replace").replace("\0", " ")
+            with open("/proc/%s/cmdline" % pid, "rb") as f:
+                cmd = f.read().decode(errors="replace").replace("\0", " ")
         except OSError:
             continue
         if ("--modules" in cmd and "--httpPort 18081" in cmd) or "relay.py http://127.0.0.1:18081" in cmd:
@@ -43,7 +45,10 @@ class Passthrough(unittest.TestCase):
     def test_only_project_key_reaches_gateway_and_model_key_never_enters(self):
         import tempfile, time
         with tempfile.TemporaryDirectory() as d:
-            stub = os.path.join(d, "gg"); open(stub, "w").write(STUB.replace("@OUT@", os.path.join(d, "names"))); os.chmod(stub, 0o755)
+            stub = os.path.join(d, "gg")
+            with open(stub, "w") as f:
+                f.write(STUB.replace("@OUT@", os.path.join(d, "names")))
+            os.chmod(stub, 0o755)
             out = os.path.join(d, "names")
             env = dict(os.environ, GG=stub, GROQ_API_KEY=SENT_GROQ, GROQ_MODEL="m", GC_PROJECT_KEY=SENT_PK, SOME_OTHER_SECRET="x")
             p = subprocess.Popen(["sh", os.path.join(HERE, "contained.sh")], env=env, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -54,8 +59,10 @@ class Passthrough(unittest.TestCase):
                     time.sleep(0.1)
                 self.assertTrue(os.path.exists(out + ".parent"), "stub did not start (needs unshare -rn)")
                 time.sleep(0.3)
-                own = set(open(out + ".self").read().split())
-                parent = set(open(out + ".parent").read().split())
+                with open(out + ".self") as f:
+                    own = set(f.read().split())
+                with open(out + ".parent") as f:
+                    parent = set(f.read().split())
             finally:
                 p.kill(); p.wait()
                 subprocess.run(["pkill", "-f", stub])
