@@ -27,10 +27,13 @@ def req(port, method, path, body=None, headers=None, host=None):
     c = http.client.HTTPConnection("127.0.0.1", port, timeout=20)
     h = {"Host": host or "127.0.0.1:%d" % port}
     h.update(headers or {})
-    c.request(method, path, body=body, headers=h)
-    r = c.getresponse()
-    data = r.read()
-    return r.status, dict(r.getheaders()), data
+    try:
+        c.request(method, path, body=body, headers=h)
+        r = c.getresponse()
+        data = r.read()
+        return r.status, dict(r.getheaders()), data
+    finally:
+        c.close()
 
 
 class Boundaries(unittest.TestCase):
@@ -43,6 +46,7 @@ class Boundaries(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.srv.shutdown()
+        cls.srv.server_close()
 
     def test_listens_on_loopback_only(self):
         self.assertEqual(self.srv.server_address[0], "127.0.0.1")
@@ -136,6 +140,7 @@ class Boundaries(unittest.TestCase):
             self.assertNotIn(b"Traceback", data)
         finally:
             srv.shutdown()
+            srv.server_close()
 
 
 @unittest.skipUnless(os.environ.get("GG") or __import__("shutil").which("gg"), "gg not available")
@@ -161,6 +166,7 @@ class EndToEnd(unittest.TestCase):
                 s.close()
         finally:
             srv.shutdown()
+            srv.server_close()
             app.drop_client()
 
 
