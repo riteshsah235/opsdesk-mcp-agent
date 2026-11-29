@@ -27,6 +27,14 @@ Built for the Build Verse hackathon (Tech4hack x Graftcode), track **PS11: AI Ag
 
 > **Refunds are a simulation.** `evaluate_refund` only returns `APPROVE`, `NEEDS_HUMAN` or `DENY` from seeded demo data. No money moves and no payment system is called.
 
+## See it work
+
+A live run in the local dashboard: the model's decision and the real MCP tool calls behind it, recorded at the gateway boundary.
+
+| Desktop | Phone |
+| --- | --- |
+| ![Live run on desktop: DENY decision with three traced tool calls](docs/dashboard-desktop.png) | ![The same run on a phone-width screen](docs/dashboard-mobile.png) |
+
 ## Architecture
 
 ```mermaid
@@ -210,11 +218,12 @@ agent/
   demo.py            Four-order demo table (live or --offline)
   preflight.sh       Requirements check with a fix line per problem
 dashboard/           Local dashboard: server.py, static page, test_dashboard.py
-docs/                tools/list capture and run logs
+docs/                tools/list capture, run logs and dashboard screenshots
 run.sh               Uncontained gateway launcher (opt-in)
 demo.sh              One-command demo
 dashboard.sh         Local dashboard launcher
 run_tests.sh         Unit tests plus integration test
+docs/SUBMISSION.md   Submission answers, prepared for review (nothing submitted)
 .env.example         Template for local keys
 ```
 
