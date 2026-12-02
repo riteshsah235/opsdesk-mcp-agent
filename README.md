@@ -223,7 +223,7 @@ run.sh               Uncontained gateway launcher (opt-in)
 demo.sh              One-command demo
 dashboard.sh         Local dashboard launcher
 run_tests.sh         Unit tests plus integration test
-docs/SUBMISSION.md   Submission answers, prepared for review (nothing submitted)
+docs/SUBMISSION.md   Prepared submission notes
 .env.example         Template for local keys
 ```
 
