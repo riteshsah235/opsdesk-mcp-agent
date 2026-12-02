@@ -1,7 +1,7 @@
 # Build Verse submission — prepared answers
 
-**Status: prepared for review. Nothing has been submitted.** Copy these into the
-Commudle submission form when it opens. Edit freely before submitting.
+**Status: submitted on November 30, 2026** via the organizers' link. This document is
+the prepared draft, not a record of the form contents.
 
 - **Event:** Build Verse (Tech4hack x GraftCode), Commudle
 - **Track:** PS11 — AI Agents & MCP
