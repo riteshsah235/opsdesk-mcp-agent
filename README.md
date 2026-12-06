@@ -10,7 +10,7 @@
 ![LLM](https://img.shields.io/badge/LLM-gpt--oss--20b%20on%20Groq-f55036)
 ![Hackathon](https://img.shields.io/badge/Build%20Verse-PS11%20AI%20Agents%20%26%20MCP-2ea44f)
 
-</div>
+</div> 
 
 ---
 
